@@ -1,0 +1,6 @@
+```txt id="7v3m2c"
+User-agent: *
+Allow: /
+
+Sitemap: https://horizon-tickets.netlify.app/sitemap.xml
+```
