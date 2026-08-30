@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Tickets - Admin</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #102a43;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100vh;
+            background: #082b52;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .logo span {
+            color: #ffbd00;
+        }
+
+        .nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #ffbd00;
+            color: #082b52;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+        }
+
+        .logout {
+            border: none;
+            background: #e63946;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.06);
+        }
+
+        .card p {
+            color: #718096;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 28px;
+        }
+
+        .bookings {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f7f9fc;
+        }
+
+        .status {
+            color: #159447;
+            font-weight: bold;
+        }
+
+        @media(max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🚌 Horizon <span>Tickets</span>
+        </div>
+
+        <div class="nav">
+            <a href="/admin" class="active">📊 Dashboard</a>
+            <a href="#">🎫 Bookings</a>
+            <a href="#">💳 Payments</a>
+            <a href="#">🚌 Routes</a>
+            <a href="#">👥 Customers</a>
+            <a href="#">⚙ Settings</a>
+            <a href="/">🏠 Website</a>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Horizon Tickets management panel</p>
+            </div>
+
+            <button class="logout" onclick="location.href='/'">
+                Logout
+            </button>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Bookings</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="card">
+                <p>Paid Bookings</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="card">
+                <p>Pending Payments</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Revenue</p>
+                <h2>0 RWF</h2>
+            </div>
+
+        </div>
+
+        <div class="bookings">
+
+            <h2>Recent Bookings</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Route</th>
+                        <th>Passenger</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="5">
+                            No bookings available yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

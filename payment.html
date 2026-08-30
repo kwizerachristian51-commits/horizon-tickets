@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Horizon Tickets secure payment page."
+    >
+
+    <title>Payment | Horizon Tickets</title>
+
+    <link rel="stylesheet" href="payment.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="payment-header">
+
+    <div class="payment-container header-inner">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-bus"></i>
+            </div>
+
+            <div>
+                <span class="logo-main">Horizon</span>
+                <span class="logo-sub">TICKETS</span>
+            </div>
+
+        </a>
+
+        <a href="index.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to booking
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- PAYMENT PAGE -->
+
+<main class="payment-page">
+
+    <div class="payment-container">
+
+        <div class="page-heading">
+
+            <span>
+                <i class="fa-solid fa-lock"></i>
+                SECURE CHECKOUT
+            </span>
+
+            <h1>Complete your payment</h1>
+
+            <p>
+                Confirm your journey and pay securely using Mobile Money.
+            </p>
+
+        </div>
+
+
+        <div class="payment-layout">
+
+
+            <!-- BOOKING SUMMARY -->
+
+            <section class="booking-summary">
+
+                <div class="card-title">
+
+                    <div class="title-icon">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+
+                    <div>
+                        <small>YOUR JOURNEY</small>
+                        <h2>Booking summary</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="route-display">
+
+                    <div class="location">
+
+                        <span>FROM</span>
+
+                        <strong id="fromDistrict">
+                            Kigali
+                        </strong>
+
+                        <small id="fromStop">
+                            Nyabugogo Bus Stop
+                        </small>
+
+                    </div>
+
+
+                    <div class="route-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+
+                    <div class="location">
+
+                        <span>TO</span>
+
+                        <strong id="toDistrict">
+                            Musanze
+                        </strong>
+
+                        <small id="toStop">
+                            Musanze Bus Park
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-details">
+
+                    <div>
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            Travel date
+                        </span>
+
+                        <strong id="travelDate">
+                            —
+                        </strong>
+                    </div>
+
+
+                    <div>
+                        <span>
+                            <i class="fa-solid fa-users"></i>
+                            Passengers
+                        </span>
+
+                        <strong id="passengers">
+                            1
+                        </strong>
+                    </div>
+
+
+                    <div>
+                        <span>
+                            <i class="fa-solid fa-bus"></i>
+                            Operator
+                        </span>
+
+                        <strong>
+                            Horizon Tickets
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="price-box">
+
+                    <span>Total amount</span>
+
+                    <strong>
+                        <span id="amount">5000</span>
+                        RWF
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAYMENT -->
+
+            <section class="payment-card">
+
+                <div class="card-title">
+
+                    <div class="title-icon green">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+
+                    <div>
+                        <small>PAYMENT METHOD</small>
+                        <h2>Mobile Money</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="payment-methods">
+
+                    <button
+                        type="button"
+                        class="method active"
+                        data-method="mobile"
+                    >
+
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+
+                        <span>
+                            <strong>Mobile Money</strong>
+                            <small>MTN / Airtel</small>
+                        </span>
+
+                        <i class="fa-solid fa-circle-check check"></i>
+
+                    </button>
+
+                </div>
+
+
+                <form id="paymentForm">
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Mobile Money phone number
+                        </label>
+
+                        <div class="phone-input">
+
+                            <span>+250</span>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="78 123 4567"
+                                maxlength="9"
+                                required
+                            >
+
+                        </div>
+
+                        <small class="input-help">
+                            Enter the Rwanda phone number that will make the payment.
+                        </small>
+
+                    </div>
+
+
+                    <div class="security-note">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <div>
+                            <strong>Secure payment</strong>
+
+                            <p>
+                                You will receive a Mobile Money payment request
+                                on your phone. Approve it to complete your booking.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="pay-btn"
+                        id="payBtn"
+                    >
+
+                        <span id="payBtnText">
+                            Pay
+                            <span id="payAmount">5,000</span>
+                            RWF
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <div
+                        class="payment-message"
+                        id="paymentMessage"
+                    ></div>
+
+                </form>
+
+
+                <div class="payment-footer">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Your payment information is protected.
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- PREPARED BY -->
+
+        <div class="prepared">
+
+            Prepared by
+            <strong>Christian Kwizera</strong>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script src="payment.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Horizon Tickets - Book bus tickets across Rwanda easily and securely."
+    >
+
+    <title>Horizon Tickets | Rwanda Bus Tickets</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <div class="container nav-container">
+
+        <!-- LOGO -->
+
+        <a href="#" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-bus"></i>
+            </div>
+
+            <div class="logo-text">
+
+                <span class="logo-main">
+                    Horizon
+                </span>
+
+                <span class="logo-sub">
+                    TICKETS
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav" id="navMenu">
+
+            <a href="#home" class="nav-link active">
+                Home
+            </a>
+
+            <a href="#routes" class="nav-link">
+                Routes
+            </a>
+
+            <a href="#how-it-works" class="nav-link">
+                How it works
+            </a>
+
+            <a href="#about" class="nav-link">
+                About
+            </a>
+
+            <a href="#contact" class="nav-link">
+                Contact
+            </a>
+
+            <button
+                type="button"
+                class="login-btn"
+                id="loginBtn"
+            >
+                <i class="fa-regular fa-user"></i>
+                Login
+            </button>
+
+        </nav>
+
+
+        <!-- MOBILE BUTTON -->
+
+        <button
+            type="button"
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="Open menu"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<main>
+
+<section
+    class="hero"
+    id="home"
+>
+
+    <img
+        src="images/horizon-bus.png"
+        alt="Horizon bus travelling in Kigali, Rwanda"
+        class="hero-image"
+    >
+
+    <div class="hero-overlay"></div>
+
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="hero-tag">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Travel across Rwanda
+
+            </span>
+
+
+            <h1>
+
+                Your journey.
+
+                <span>
+                    Our Horizon.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Book your bus ticket quickly and
+                comfortably. Travel between Rwanda's
+                districts with Horizon Tickets.
+
+            </p>
+
+
+            <div class="hero-features">
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Easy booking
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Secure payment
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Reliable journeys
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     BOOKING SECTION
+===================================================== -->
+
+<section class="booking-section">
+
+    <div class="container">
+
+        <div class="booking-card">
+
+            <div class="booking-header">
+
+                <div>
+
+                    <span class="section-label">
+                        BOOK YOUR JOURNEY
+                    </span>
+
+                    <h2>
+                        Find your bus
+                    </h2>
+
+                    <p>
+                        Select your departure and
+                        destination to find available
+                        Horizon buses.
+                    </p>
+
+                </div>
+
+
+                <div class="booking-icon">
+
+                    <i class="fa-solid fa-ticket"></i>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING FORM -->
+
+            <form id="bookingForm">
+
+
+                <div class="booking-grid">
+
+
+                    <!-- FROM DISTRICT -->
+
+                    <div class="form-group">
+
+                        <label for="fromDistrict">
+                            From district
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <select
+                                id="fromDistrict"
+                                required
+                            >
+
+                                <option value="">
+                                    Select district
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FROM BUS STOP -->
+
+                    <div class="form-group">
+
+                        <label for="fromStop">
+                            Departure bus stop
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-bus"></i>
+
+                            <select
+                                id="fromStop"
+                                required
+                                disabled
+                            >
+
+                                <option value="">
+                                    Select bus stop
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SWAP -->
+
+                    <div class="swap-container">
+
+                        <button
+                            type="button"
+                            class="swap-btn"
+                            id="swapBtn"
+                            title="Swap locations"
+                        >
+
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- TO DISTRICT -->
+
+                    <div class="form-group">
+
+                        <label for="toDistrict">
+                            To district
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <select
+                                id="toDistrict"
+                                required
+                            >
+
+                                <option value="">
+                                    Select district
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- TO BUS STOP -->
+
+                    <div class="form-group">
+
+                        <label for="toStop">
+                            Arrival bus stop
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-bus"></i>
+
+                            <select
+                                id="toStop"
+                                required
+                                disabled
+                            >
+
+                                <option value="">
+                                    Select bus stop
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DATE -->
+
+                    <div class="form-group">
+
+                        <label for="travelDate">
+                            Travel date
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            <input
+                                type="date"
+                                id="travelDate"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PASSENGERS -->
+
+                    <div class="form-group">
+
+                        <label for="passengers">
+                            Passengers
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-user-group"></i>
+
+                            <select id="passengers">
+
+                                <option value="1">
+                                    1 Passenger
+                                </option>
+
+                                <option value="2">
+                                    2 Passengers
+                                </option>
+
+                                <option value="3">
+                                    3 Passengers
+                                </option>
+
+                                <option value="4">
+                                    4 Passengers
+                                </option>
+
+                                <option value="5">
+                                    5 Passengers
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH BUTTON -->
+
+                <button
+                    type="submit"
+                    class="search-btn"
+                >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search available buses
+
+                </button>
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    class="booking-message"
+                    id="message"
+                    role="alert"
+                ></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WHY HORIZON
+===================================================== -->
+
+<section
+    class="features-section"
+    id="about"
+>
+
+    <div class="container">
+
+        <div class="center-heading">
+
+            <span class="section-label">
+                WHY HORIZON TICKETS
+            </span>
+
+            <h2>
+                Travel made simple
+            </h2>
+
+            <p>
+                Everything you need for a comfortable
+                journey across Rwanda.
+            </p>
+
+        </div>
+
+
+        <div class="features-grid">
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon green">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+                <h3>
+                    Fast booking
+                </h3>
+
+                <p>
+                    Find your route and book your
+                    ticket in just a few simple steps.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon blue">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <h3>
+                    Secure payment
+                </h3>
+
+                <p>
+                    Pay securely using convenient
+                    mobile payment options.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon yellow">
+
+                    <i class="fa-solid fa-route"></i>
+
+                </div>
+
+                <h3>
+                    Rwanda-wide routes
+                </h3>
+
+                <p>
+                    Connect between districts and
+                    bus stops across Rwanda.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon green">
+
+                    <i class="fa-solid fa-headset"></i>
+
+                </div>
+
+                <h3>
+                    Customer support
+                </h3>
+
+                <p>
+                    Get assistance whenever you need
+                    help with your journey.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     POPULAR ROUTES
+===================================================== -->
+
+<section
+    class="routes-section"
+    id="routes"
+>
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label">
+                    POPULAR JOURNEYS
+                </span>
+
+                <h2>
+                    Explore Rwanda
+                </h2>
+
+            </div>
+
+            <p>
+                Popular routes available through
+                Horizon Tickets.
+            </p>
+
+        </div>
+
+
+        <div class="routes-grid">
+
+
+            <!-- ROUTE 1 -->
+
+            <div class="route-card">
+
+                <div class="route-top">
+
+                    <div class="route-location">
+
+                        <span>
+                            Kigali
+                        </span>
+
+                        <strong>
+                            Nyabugogo
+                        </strong>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+
+                    <div class="route-location right">
+
+                        <span>
+                            Musanze
+                        </span>
+
+                        <strong>
+                            Musanze Bus Park
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="route-bottom">
+
+                    <span>
+                        <i class="fa-regular fa-clock"></i>
+                        Popular route
+                    </span>
+
+                    <button
+                        type="button"
+                        class="route-btn"
+                        data-from="Gasabo"
+                        data-from-stop="Nyabugogo Bus Stop"
+                        data-to="Musanze"
+                        data-to-stop="Musanze Bus Park"
+                    >
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ROUTE 2 -->
+
+            <div class="route-card">
+
+                <div class="route-top">
+
+                    <div class="route-location">
+
+                        <span>
+                            Kigali
+                        </span>
+
+                        <strong>
+                            Nyabugogo
+                        </strong>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+
+                    <div class="route-location right">
+
+                        <span>
+                            Huye
+                        </span>
+
+                        <strong>
+                            Huye Bus Park
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="route-bottom">
+
+                    <span>
+                        <i class="fa-regular fa-clock"></i>
+                        Popular route
+                    </span>
+
+                    <button
+                        type="button"
+                        class="route-btn"
+                        data-from="Nyarugenge"
+                        data-from-stop="Nyabugogo Bus Terminal"
+                        data-to="Huye"
+                        data-to-stop="Huye Bus Park"
+                    >
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ROUTE 3 -->
+
+            <div class="route-card">
+
+                <div class="route-top">
+
+                    <div class="route-location">
+
+                        <span>
+                            Kigali
+                        </span>
+
+                        <strong>
+                            Nyabugogo
+                        </strong>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+
+                    <div class="route-location right">
+
+                        <span>
+                            Rubavu
+                        </span>
+
+                        <strong>
+                            Gisenyi Bus Park
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="route-bottom">
+
+                    <span>
+                        <i class="fa-regular fa-clock"></i>
+                        Popular route
+                    </span>
+
+                    <button
+                        type="button"
+                        class="route-btn"
+                        data-from="Nyarugenge"
+                        data-from-stop="Nyabugogo Bus Terminal"
+                        data-to="Rubavu"
+                        data-to-stop="Gisenyi Bus Park"
+                    >
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ROUTE 4 -->
+
+            <div class="route-card">
+
+                <div class="route-top">
+
+                    <div class="route-location">
+
+                        <span>
+                            Kigali
+                        </span>
+
+                        <strong>
+                            Nyabugogo
+                        </strong>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+
+                    <div class="route-location right">
+
+                        <span>
+                            Rusizi
+                        </span>
+
+                        <strong>
+                            Rusizi Bus Park
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="route-bottom">
+
+                    <span>
+                        <i class="fa-regular fa-clock"></i>
+                        Popular route
+                    </span>
+
+                    <button
+                        type="button"
+                        class="route-btn"
+                        data-from="Nyarugenge"
+                        data-from-stop="Nyabugogo Bus Terminal"
+                        data-to="Rusizi"
+                        data-to-stop="Rusizi Bus Park"
+                    >
+                        Book
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section
+    class="how-section"
+    id="how-it-works"
+>
+
+    <div class="container">
+
+        <div class="center-heading">
+
+            <span class="section-label">
+                HOW IT WORKS
+            </span>
+
+            <h2>
+                Book in 3 easy steps
+            </h2>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div class="step-icon">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+                <h3>
+                    Search
+                </h3>
+
+                <p>
+                    Choose your district, bus stop,
+                    date and number of passengers.
+                </p>
+
+            </div>
+
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div class="step-icon">
+
+                    <i class="fa-solid fa-ticket"></i>
+
+                </div>
+
+                <h3>
+                    Choose your bus
+                </h3>
+
+                <p>
+                    View available Horizon journeys
+                    and select the option you prefer.
+                </p>
+
+            </div>
+
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div class="step-icon">
+
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+
+                </div>
+
+                <h3>
+                    Pay & travel
+                </h3>
+
+                <p>
+                    Complete your payment and get
+                    your booking confirmation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div>
+
+                <span class="section-label">
+                    READY TO TRAVEL?
+                </span>
+
+                <h2>
+                    Start your journey today.
+                </h2>
+
+                <p>
+                    Book your next Rwanda bus journey
+                    with Horizon Tickets.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="cta-btn"
+                id="ctaBookBtn"
+            >
+
+                Book a ticket
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section
+    class="contact-section"
+    id="contact"
+>
+
+    <div class="container">
+
+        <div class="contact-grid">
+
+
+            <div class="contact-info">
+
+                <span class="section-label">
+                    CONTACT US
+                </span>
+
+                <h2>
+                    Need help?
+                </h2>
+
+                <p>
+                    Our team is ready to help you with
+                    your Horizon Tickets journey.
+                </p>
+
+            </div>
+
+
+            <div class="contact-items">
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Phone
+                        </span>
+
+                        <strong>
+                            +250 788 000 000
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Email
+                        </span>
+
+                        <strong>
+                            support@horizontaltickets.rw
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Location
+                        </span>
+
+                        <strong>
+                            Kigali, Rwanda
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <div class="footer-brand">
+
+                <a href="#" class="logo">
+
+                    <div class="logo-icon">
+
+                        <i class="fa-solid fa-bus"></i>
+
+                    </div>
+
+                    <div class="logo-text">
+
+                        <span class="logo-main">
+                            Horizon
+                        </span>
+
+                        <span class="logo-sub">
+                            TICKETS
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <p>
+                    Your trusted way to travel
+                    across Rwanda.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Quick links
+                </h4>
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#routes">
+                    Routes
+                </a>
+
+                <a href="#how-it-works">
+                    How it works
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Services
+                </h4>
+
+                <a href="#home">
+                    Bus tickets
+                </a>
+
+                <a href="#routes">
+                    Rwanda routes
+                </a>
+
+                <a href="#contact">
+                    Customer support
+                </a>
+
+            </div>
+
+
+            <div class="footer-social">
+
+                <h4>
+                    Follow us
+                </h4>
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                ©
+                <span id="year"></span>
+                Horizon Tickets.
+                All rights reserved.
+            </span>
+
+
+            <span class="prepared-by">
+
+                Prepared by
+                <strong>
+                    Christian Kwizera
+                </strong>
+
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     LOGIN MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="loginModal"
+    aria-hidden="true"
+>
+
+    <div class="modal-background"></div>
+
+
+    <div class="modal-box">
+
+        <button
+            type="button"
+            class="close-modal"
+            id="closeModal"
+            aria-label="Close login"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+
+        <div class="modal-icon">
+
+            <i class="fa-regular fa-user"></i>
+
+        </div>
+
+
+        <h2>
+            Welcome back
+        </h2>
+
+
+        <p>
+            Sign in to view and manage
+            your Horizon bookings.
+        </p>
+
+
+        <form id="loginForm">
+
+
+            <label for="loginPhone">
+
+                Phone number
+
+                <input
+                    id="loginPhone"
+                    type="tel"
+                    placeholder="+250 7XX XXX XXX"
+                    required
+                >
+
+            </label>
+
+
+            <label for="loginPassword">
+
+                Password
+
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="••••••••"
+                    required
+                >
+
+            </label>
+
+
+            <button
+                type="submit"
+                class="search-btn"
+            >
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Sign in
+
+            </button>
+
+
+            <div
+                class="login-message"
+                id="loginMessage"
+            ></div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
