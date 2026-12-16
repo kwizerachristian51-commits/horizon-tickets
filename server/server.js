@@ -441,7 +441,12 @@ app.get(
         }
     }
 );
-
+// Admin dashboard
+app.get("/admin", (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "admin.html")
+    );
+});
 // ============================================
 // HEALTH CHECK
 // ============================================
