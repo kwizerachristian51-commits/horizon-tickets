@@ -703,9 +703,7 @@ if (bookingForm) {
 
             if (toStop) {
                 toStop.value = toBusStop;
-            }app.get("/admin", (req, res) => {
-    res.sendFile(path.join(__dirname, "admin.html"));
-});
+            }
 
 
             /* Scroll to booking form */
