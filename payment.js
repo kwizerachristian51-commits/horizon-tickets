@@ -1,15 +1,20 @@
+
 document.addEventListener("DOMContentLoaded", () => {
+
+    const API_BASE_URL = "https://horizon-tickets.onrender.com";
+
     const form = document.getElementById("paymentForm");
     const payButton = document.getElementById("payButton");
     const phoneInput = document.getElementById("phone");
     const message = document.getElementById("paymentMessage");
 
-    if (!form || !payButton) {
-        console.error("Payment form or button not found.");
+    if (!form || !payButton || !phoneInput || !message) {
+        console.error("Payment form elements not found.");
         return;
     }
 
     form.addEventListener("submit", async (event) => {
+
         event.preventDefault();
 
         message.textContent = "";
@@ -17,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const phone = phoneInput.value.trim();
 
-        // Get amount from URL or use 5000
         const params = new URLSearchParams(window.location.search);
         const amount = Number(params.get("amount")) || 5000;
 
@@ -32,39 +36,38 @@ document.addEventListener("DOMContentLoaded", () => {
         payButton.textContent = "Starting payment...";
 
         try {
+
             const bookingReference =
-                "HZ-" +
-                Date.now() +
-                "-" +
-                Math.random()
-                    .toString(36)
-                    .substring(2, 8)
-                    .toUpperCase();
+                params.get("bookingReference") ||
+                "HZ-" + Date.now() + "-" +
+                Math.random().toString(36).substring(2, 8).toUpperCase();
 
-            const response = await fetch("/api/payment/create", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    phone,
-                    amount,
-                    email: "",
-                    bookingReference
-                })
-            });
+            const response = await fetch(
+                `${API_BASE_URL}/api/payment/create`,
+                {
+                    method: "POST",
 
-            // Read text first so an empty/non-JSON response doesn't crash
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        phone,
+                        amount,
+                        email: "",
+                        bookingReference
+                    })
+                }
+            );
+
             const rawText = await response.text();
 
             let data = {};
 
             try {
                 data = rawText ? JSON.parse(rawText) : {};
-            } catch (jsonError) {
-                console.error("Invalid server response:", rawText);
-
+            } catch {
                 throw new Error(
                     "The payment server returned an invalid response."
                 );
@@ -74,8 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!response.ok || !data.success) {
                 throw new Error(
-                    data.message ||
-                    "Unable to start payment."
+                    data.message || "Unable to start payment."
                 );
             }
 
@@ -86,36 +88,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
             payButton.textContent = "Payment request sent";
 
-            // Start checking payment status
             if (data.payment && data.payment.reference) {
                 checkPaymentStatus(data.payment.reference);
+            } else {
+                throw new Error("Payment reference was not returned.");
             }
 
         } catch (error) {
+
             console.error("Payment error:", error);
 
             message.textContent =
-                error.message ||
-                "Unable to start payment. Please try again.";
+                error.message || "Unable to start payment. Please try again.";
 
-            message.classList.add("error");
+            message.className = "payment-message error";
 
             payButton.disabled = false;
+
             payButton.textContent =
                 `Pay ${amount.toLocaleString()} RWF →`;
         }
     });
 
+
+    // CHECK PAYMENT STATUS
+
     async function checkPaymentStatus(reference) {
+
         let attempts = 0;
         const maxAttempts = 30;
 
         const interval = setInterval(async () => {
+
             attempts++;
 
             try {
+
                 const response = await fetch(
-                    `/api/payment/status/${encodeURIComponent(reference)}`,
+                    `${API_BASE_URL}/api/payment/status/${encodeURIComponent(reference)}`,
                     {
                         headers: {
                             "Accept": "application/json"
@@ -123,32 +133,28 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 );
 
-                const rawText = await response.text();
-
-                if (!rawText) {
-                    return;
-                }
-
-                const data = JSON.parse(rawText);
+                const data = await response.json();
 
                 console.log("Payment status:", data);
 
-                if (!data.success || !data.payment) {
-                    return;
+                if (!response.ok || !data.success || !data.payment) {
+                    throw new Error("Unable to check payment status.");
                 }
 
-                const status =
-                    String(data.payment.status || "")
-                        .toLowerCase();
+                const status = String(
+                    data.payment.status || ""
+                ).toLowerCase();
 
                 if (
                     status === "successful" ||
-                    status === "success"
+                    status === "success" ||
+                    status === "completed"
                 ) {
+
                     clearInterval(interval);
 
                     message.textContent =
-                        "Payment successful! Your bus booking is confirmed.";
+                        "Payment successful! Your Horizon Tickets booking is confirmed.";
 
                     message.className =
                         "payment-message success";
@@ -163,40 +169,55 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (
                     status === "failed" ||
-                    status === "cancelled"
+                    status === "cancelled" ||
+                    status === "canceled"
                 ) {
+
                     clearInterval(interval);
 
                     message.textContent =
-                        "Payment was not completed.";
+                        "Payment was not completed. Please contact support if money was deducted.";
 
                     message.className =
                         "payment-message error";
 
                     payButton.disabled = false;
-
-                    payButton.textContent =
-                        "Try payment again";
+                    payButton.textContent = "Try payment again";
 
                     return;
                 }
 
                 if (attempts >= maxAttempts) {
+
                     clearInterval(interval);
 
                     message.textContent =
-                        "Payment is still pending. Check your phone or Paypack dashboard.";
+                        "Payment is still pending. Check your phone or Paypack dashboard before trying again.";
 
                     message.className =
                         "payment-message warning";
+
+                    payButton.disabled = true;
+                    payButton.textContent = "Payment pending";
                 }
 
             } catch (error) {
-                console.error(
-                    "Status check error:",
-                    error
-                );
+
+                console.error("Status check error:", error);
+
+                if (attempts >= maxAttempts) {
+                    clearInterval(interval);
+
+                    message.textContent =
+                        "Unable to confirm payment status. Please contact support before paying again.";
+
+                    message.className =
+                        "payment-message error";
+                }
+
             }
+
         }, 3000);
     }
+
 });
