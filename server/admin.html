@@ -1,245 +1,656 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horizon Tickets - Admin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Tickets | Admin Dashboard</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #102a43;
-        }
+:root {
+    --navy: #082b52;
+    --yellow: #ffbd00;
+    --green: #159447;
+    --bg: #f4f7fb;
+    --text: #102a43;
+    --muted: #718096;
+    --white: #ffffff;
+}
 
-        .sidebar {
-            position: fixed;
-            left: 0;
-            top: 0;
-            width: 240px;
-            height: 100vh;
-            background: #082b52;
-            color: white;
-            padding: 25px 18px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
 
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 40px;
-        }
+/* SIDEBAR */
 
-        .logo span {
-            color: #ffbd00;
-        }
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    padding: 28px 18px;
+    background: var(--navy);
+    color: white;
+    z-index: 10;
+}
 
-        .nav a {
-            display: block;
-            color: white;
-            text-decoration: none;
-            padding: 14px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-        }
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 42px;
+}
 
-        .nav a:hover,
-        .nav a.active {
-            background: #ffbd00;
-            color: #082b52;
-        }
+.logo span {
+    color: var(--yellow);
+}
 
-        .main {
-            margin-left: 240px;
-            padding: 35px;
-        }
+.nav-label {
+    color: #9eb4c9;
+    font-size: 11px;
+    margin: 20px 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
+.nav button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 7px;
+    border: none;
+    border-radius: 9px;
+    text-align: left;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
 
-        .header h1 {
-            font-size: 30px;
-        }
+.nav button:hover,
+.nav button.active {
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: bold;
+}
 
-        .logout {
-            border: none;
-            background: #e63946;
-            color: white;
-            padding: 12px 22px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
+.sidebar-bottom a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 14px;
-            box-shadow: 0 4px 20px rgba(0,0,0,.06);
-        }
+/* MAIN CONTENT */
 
-        .card p {
-            color: #718096;
-            margin-bottom: 12px;
-        }
+.main {
+    margin-left: 245px;
+    padding: 32px;
+}
 
-        .card h2 {
-            font-size: 28px;
-        }
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
 
-        .bookings {
-            margin-top: 30px;
-            background: white;
-            padding: 25px;
-            border-radius: 14px;
-            box-shadow: 0 4px 20px rgba(0,0,0,.06);
-        }
+.topbar h1 {
+    font-size: 27px;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
+.topbar p {
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 13px;
+}
 
-        th,
-        td {
-            text-align: left;
-            padding: 14px;
-            border-bottom: 1px solid #eee;
-        }
+.admin-profile {
+    padding: 11px 16px;
+    background: white;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 13px;
+}
 
-        th {
-            background: #f7f9fc;
-        }
+/* STATUS */
 
-        .status {
-            color: #159447;
-            font-weight: bold;
-        }
+.notice {
+    background: #fff8df;
+    border: 1px solid #f1df9c;
+    color: #755600;
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
 
-        @media(max-width: 900px) {
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+/* STATISTICS */
 
-        @media(max-width: 600px) {
-            .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-            }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
 
-            .main {
-                margin-left: 0;
-                padding: 20px;
-            }
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.04);
+    border: 1px solid #edf0f4;
+}
 
-            .cards {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+.card-icon {
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    font-size: 27px;
+}
+
+.card small {
+    display: block;
+    color: var(--muted);
+    margin-top: 9px;
+    font-size: 11px;
+}
+
+/* CONTENT SECTIONS */
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+.panel {
+    margin-top: 28px;
+    padding: 25px;
+    background: white;
+    border-radius: 13px;
+    border: 1px solid #edf0f4;
+}
+
+.panel h2 {
+    font-size: 19px;
+}
+
+.panel-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 23px;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0f4;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #f7f9fc;
+    color: #506176;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px;
+}
+
+/* EMPTY SECTION */
+
+.empty-panel {
+    margin-top: 25px;
+    padding: 50px 20px;
+    text-align: center;
+    background: white;
+    border-radius: 13px;
+    border: 1px solid #edf0f4;
+}
+
+.empty-panel .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.empty-panel h3 {
+    margin-bottom: 10px;
+}
+
+.empty-panel p {
+    max-width: 420px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+.menu-toggle {
+    display: none;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+@media(max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 16px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .nav.open {
+        display: block;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .admin-profile {
+        display: none;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <aside class="sidebar">
+<aside class="sidebar">
 
-        <div class="logo">
-            🚌 Horizon <span>Tickets</span>
+    <div class="logo">
+        🚌 Horizon <span>Tickets</span>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle">
+        ☰ Menu
+    </button>
+
+    <nav class="nav" id="navigation">
+
+        <div class="nav-label">Main menu</div>
+
+        <button class="active" data-view="overview">
+            📊 Dashboard
+        </button>
+
+        <button data-view="bookings">
+            🎫 Bookings
+        </button>
+
+        <button data-view="payments">
+            💳 Payments
+        </button>
+
+        <div class="nav-label">Management</div>
+
+        <button data-view="routes">
+            🚌 Routes
+        </button>
+
+        <button data-view="customers">
+            👥 Customers
+        </button>
+
+        <button data-view="settings">
+            ⚙ Settings
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="/">← Back to website</a>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div>
+            <h1 id="pageTitle">Dashboard Overview</h1>
+            <p>Welcome to Horizon Tickets management.</p>
         </div>
 
-        <div class="nav">
-            <a href="/admin" class="active">📊 Dashboard</a>
-            <a href="#">🎫 Bookings</a>
-            <a href="#">💳 Payments</a>
-            <a href="#">🚌 Routes</a>
-            <a href="#">👥 Customers</a>
-            <a href="#">⚙ Settings</a>
-            <a href="/">🏠 Website</a>
+        <div class="admin-profile">
+            👤 Administrator
         </div>
 
-    </aside>
+    </header>
 
-    <main class="main">
+    <div class="notice">
+        ℹ️ Dashboard preview: live booking and payment data
+        will appear after the backend database is connected.
+    </div>
 
-        <div class="header">
-            <div>
-                <h1>Admin Dashboard</h1>
-                <p>Horizon Tickets management panel</p>
-            </div>
+    <!-- DASHBOARD -->
 
-            <button class="logout" onclick="location.href='/'">
-                Logout
-            </button>
-        </div>
+    <section class="view active" id="overview">
 
         <div class="cards">
 
             <div class="card">
+                <div class="card-icon">🎫</div>
                 <p>Total Bookings</p>
-                <h2>0</h2>
+                <h2 id="totalBookings">0</h2>
+                <small>All registered bookings</small>
             </div>
 
             <div class="card">
+                <div class="card-icon">✅</div>
                 <p>Paid Bookings</p>
-                <h2>0</h2>
+                <h2 id="paidBookings">0</h2>
+                <small>Successfully paid</small>
             </div>
 
             <div class="card">
+                <div class="card-icon">⏳</div>
                 <p>Pending Payments</p>
-                <h2>0</h2>
+                <h2 id="pendingPayments">0</h2>
+                <small>Awaiting payment</small>
             </div>
 
             <div class="card">
+                <div class="card-icon">💰</div>
                 <p>Total Revenue</p>
-                <h2>0 RWF</h2>
+                <h2 id="totalRevenue">0 RWF</h2>
+                <small>Verified payments only</small>
             </div>
 
         </div>
 
-        <div class="bookings">
+        <div class="panel">
 
             <h2>Recent Bookings</h2>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Booking ID</th>
-                        <th>Route</th>
-                        <th>Passenger</th>
-                        <th>Amount</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+            <p class="panel-description">
+                Latest passenger reservations.
+            </p>
 
-                <tbody>
-                    <tr>
-                        <td colspan="5">
-                            No bookings available yet.
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Route</th>
+                            <th>Passenger</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="5" class="empty">
+                                No bookings available yet.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
-    </main>
+    </section>
+
+    <!-- BOOKINGS -->
+
+    <section class="view" id="bookings">
+
+        <div class="panel">
+            <h2>Booking Management</h2>
+
+            <p class="panel-description">
+                Review passenger reservations, routes,
+                journey dates and booking references.
+            </p>
+
+            <div class="empty-panel">
+                <div class="icon">🎫</div>
+                <h3>Booking records</h3>
+                <p>
+                    Booking records will appear here once
+                    the booking database is connected.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PAYMENTS -->
+
+    <section class="view" id="payments">
+
+        <div class="panel">
+            <h2>Payment Management</h2>
+
+            <p class="panel-description">
+                Monitor Paypack payment requests and
+                verified transaction statuses.
+            </p>
+
+            <div class="empty-panel">
+                <div class="icon">💳</div>
+                <h3>Payment records</h3>
+                <p>
+                    Payment information will be loaded
+                    securely from the payment server.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ROUTES -->
+
+    <section class="view" id="routes">
+
+        <div class="panel">
+            <h2>Bus Route Management</h2>
+
+            <p class="panel-description">
+                Organize departure locations, destinations,
+                bus stops and journey prices.
+            </p>
+
+            <div class="empty-panel">
+                <div class="icon">🚌</div>
+                <h3>Route management</h3>
+                <p>
+                    Route editing will be enabled after
+                    connecting the management API.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CUSTOMERS -->
+
+    <section class="view" id="customers">
+
+        <div class="panel">
+            <h2>Customer Management</h2>
+
+            <p class="panel-description">
+                View passenger information and booking history.
+            </p>
+
+            <div class="empty-panel">
+                <div class="icon">👥</div>
+                <h3>Customer records</h3>
+                <p>
+                    Registered customers will appear here
+                    after secure customer storage is implemented.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SETTINGS -->
+
+    <section class="view" id="settings">
+
+        <div class="panel">
+            <h2>System Settings</h2>
+
+            <p class="panel-description">
+                Configure the Horizon Tickets platform.
+            </p>
+
+            <div class="empty-panel">
+                <div class="icon">⚙️</div>
+                <h3>Platform configuration</h3>
+                <p>
+                    Administrator permissions, payment
+                    configuration and system settings
+                    will be connected in a later development stage.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const navigation = document.getElementById("navigation");
+const menuToggle = document.getElementById("menuToggle");
+
+const buttons = document.querySelectorAll("[data-view]");
+const views = document.querySelectorAll(".view");
+
+const pageTitle = document.getElementById("pageTitle");
+
+const titles = {
+    overview: "Dashboard Overview",
+    bookings: "Booking Management",
+    payments: "Payment Management",
+    routes: "Bus Route Management",
+    customers: "Customer Management",
+    settings: "System Settings"
+};
+
+buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const selectedView = button.dataset.view;
+
+        views.forEach(view => {
+            view.classList.remove("active");
+        });
+
+        buttons.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        document.getElementById(selectedView)
+            .classList.add("active");
+
+        button.classList.add("active");
+
+        pageTitle.textContent = titles[selectedView];
+
+        navigation.classList.remove("open");
+
+    });
+
+});
+
+menuToggle.addEventListener("click", () => {
+    navigation.classList.toggle("open");
+});
+
+</script>
 
 </body>
 </html>
